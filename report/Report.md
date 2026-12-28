@@ -3,7 +3,7 @@ title: "YOLOv10-N from Scratch: NMS-Free Real-Time Object Detection, Trained, Ev
 subtitle: "Deep Learning — Final Project Report"
 ---
 
-**Course:** CSE 429, Egypt-Japan University of Science and Technology (E-JUST), Dr. Ahmed Gomaa\
+**Course:** CSE 433, Emerging Topics in Computer Science and Engineering, Egypt-Japan University of Science and Technology (E-JUST), Dr. Ahmed Gomaa\
 **Team:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)\
 **Paper:** A. Wang et al., *YOLOv10: Real-Time End-to-End Object Detection*, NeurIPS 2024 ([arXiv 2405.14458](https://arxiv.org/abs/2405.14458))\
 **Code and results:** [github.com/Hassan-Abouelgoud/YOLOv10-DL-Final-Project](https://github.com/Hassan-Abouelgoud/YOLOv10-DL-Final-Project) (`notebooks/`, `results/`, `ros2/`)
@@ -45,7 +45,7 @@ The paper's YOLOv10-N has 2.3 M parameters, 6.7 GFLOPs, 38.5 % AP on COCO val201
 
 ## 3. Network architecture (our implementation)
 
-Our implementation (`notebooks/01_train_yolov10n_from_scratch.ipynb`, 26 code cells) is written from the paper and uses the same layer names as the official model so that official weights could be loaded for checking. Figure 1 shows the data flow.
+Our implementation (`notebooks/01_train_yolov10n_from_scratch.ipynb`, 26 code cells) is a single PyTorch notebook that follows the paper and the official code (THU-MIG/yolov10, AGPL-3.0). It does not import the `ultralytics` library, but several parts, mainly the network blocks, the label assigner and the loss, reuse or closely follow the official code. The data pipeline, training engine, checkpointing and evaluation are largely our own code. It uses the same layer names as the official model so that official weights could be loaded for checking. Figure 1 shows the data flow.
 
 ![Figure 1. YOLOv10-N as implemented. Green blocks are YOLOv10 changes.](figures/fig_architecture.png)
 
@@ -92,6 +92,20 @@ The small FLOPs difference may come from different counting methods; we did not 
 | Time | 8 sessions, 25.6 hours of training (about 15 minutes per epoch), plus 1.8 hours of validation (about 1 minute per epoch) |
 
 The Kaggle session limit forced us to stop and resume. The notebook therefore saves each checkpoint atomically, verifies it, keeps the previous one, records a SHA-256 manifest and copies it to a Kaggle dataset; training resumed from epoch 52 in session 5 without losing state.
+
+**Training schedule.** We trained for **only 100 epochs**, against 500 in the paper, because our Kaggle GPU time was limited. At the same speed, 500 epochs would need about 128 hours of training (an estimate, 5 × 25.6). The 100 epochs were split over 8 sessions:
+
+| Session | Epochs | Training hours | Validation mAP@50:95 at the end |
+|---|---|---|---|
+| 1 | 1–8 | 1.95 | 7.1 % |
+| 2 | 9–28 | 5.11 | 19.0 % |
+| 3 | 29–34 | 1.52 | 20.6 % |
+| 4 | 35–52 | 5.17 | 22.5 % |
+| 5 | 53–65 | 3.25 | 23.4 % |
+| 6 | 66–82 | 4.17 | 24.2 % |
+| 7 | 83–99 | 4.23 | 25.4 % |
+| 8 | 100 | 0.23 | 25.5 % |
+| **Total** | **100** | **25.6** | |
 
 ### 4.2 Label assignment
 
@@ -243,7 +257,7 @@ The bus is lost when the robot is close, because the camera then sees only part 
 
 ## 9. Conclusion
 
-We rebuilt YOLOv10-N from the paper, checked the NMS-free design in code (gradient isolation, no NMS in the graph, parameter count matching the paper), trained it from scratch to 24.7 % mAP@50:95 on a 27,000-image budget, and showed that it works as the vision module of a simulated ROS 2 robot with a post-processing step reduced to a confidence threshold. The main weaknesses are the accuracy gap to the paper, caused by training budget, and sensitivity to noise and motion blur.
+We rebuilt YOLOv10-N in one PyTorch notebook, following the paper and the official code, checked the NMS-free design in code (gradient isolation, no NMS in the graph, parameter count matching the paper), trained it from scratch to 24.7 % mAP@50:95 on a 27,000-image budget, and showed that it works as the vision module of a simulated ROS 2 robot with a post-processing step reduced to a confidence threshold. The main weaknesses are the accuracy gap to the paper, caused by training budget, and sensitivity to noise and motion blur.
 
 ## References
 

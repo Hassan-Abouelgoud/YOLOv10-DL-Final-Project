@@ -14,7 +14,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Hassan Abouelgoud',
+    maintainer='YOLOv10-N Project Team',
     maintainer_email='Hassan.120230083@ejust.edu.eg',
     description='Paper A: object detection node for a simulated TurtleBot3 camera',
     license='Apache-2.0',

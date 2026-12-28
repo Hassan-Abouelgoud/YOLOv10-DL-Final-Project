@@ -1,20 +1,27 @@
 # YOLOv10-N from Scratch
 
-**Deep Learning final project, Egypt-Japan University of Science and Technology (E-JUST)**
+**Deep Learning final project · CSE 433, Emerging Topics in Computer Science and Engineering**<br>
+Egypt-Japan University of Science and Technology (E-JUST)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Paper: arXiv 2405.14458](https://img.shields.io/badge/Paper-arXiv%202405.14458-b31b1b.svg)](https://arxiv.org/abs/2405.14458) ![Framework: PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-ee4c2c.svg) ![Export: ONNX](https://img.shields.io/badge/Export-ONNX-005ced.svg) ![Robot: ROS 2](https://img.shields.io/badge/Robot-ROS%202-22314e.svg)
+[![License: MIT and AGPL-3.0](https://img.shields.io/badge/License-MIT%20%2B%20AGPL--3.0-blue.svg)](NOTICE.md) [![Paper: arXiv 2405.14458](https://img.shields.io/badge/Paper-arXiv%202405.14458-b31b1b.svg)](https://arxiv.org/abs/2405.14458) ![Framework: PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-ee4c2c.svg) ![Export: ONNX](https://img.shields.io/badge/Export-ONNX-005ced.svg) ![Robot: ROS 2](https://img.shields.io/badge/Robot-ROS%202-22314e.svg)
 
-We built YOLOv10-N in plain PyTorch, trained it from scratch on part of COCO, exported it to ONNX, and ran it on a simulated TurtleBot3 robot in ROS 2 and Gazebo.
+This project covers the full path of a modern object detector: we built YOLOv10-N in PyTorch, trained it from random weights on part of COCO, tested it on three more datasets, exported it to ONNX, and ran it on a simulated TurtleBot3 robot in ROS 2 and Gazebo.
 
 YOLOv10 finds objects **without NMS**, the usual step that removes duplicate boxes. The network's output is already the final list of objects.
 
-| Team member | University ID |
+## Team
+
+This is a team project.
+
+| Name | University ID |
 |---|---|
 | Hassan Abouelgoud | 120230083 |
 | Ahmed Rashed | 120230263 |
 | Mairoun Meachel | 120230136 |
 
-**Read more:** [Report (PDF)](report/Report.pdf) · [Slides (PDF)](slides/YOLOv10_Presentation.pdf) · [Slides (PPTX)](slides/YOLOv10_Presentation.pptx) · [Paper](https://arxiv.org/abs/2405.14458)
+**Documents:** [Report (PDF)](report/Report.pdf) · [Slides (PDF)](slides/YOLOv10_Presentation.pdf) · [Slides (PPTX)](slides/YOLOv10_Presentation.pptx) · [Paper](https://arxiv.org/abs/2405.14458)
+
+## Key results
 
 | | |
 |---|---|
@@ -22,6 +29,7 @@ YOLOv10 finds objects **without NMS**, the usual step that removes duplicate box
 | Model size after export | 2.31M parameters, 8.9 MiB ONNX file |
 | Speed on a Tesla T4 (PyTorch FP16, not TensorRT) | 10.1 ms per image, end to end |
 | Speed in ROS 2 on a laptop CPU, with Gazebo running | about 4 FPS |
+| Training | 100 epochs, 25.6 hours, 8 Kaggle sessions |
 
 ![Our trained model on the Gazebo camera image](assets/our_model_gazebo_frame.png)
 
@@ -32,6 +40,7 @@ YOLOv10 finds objects **without NMS**, the usual step that removes duplicate box
 - [How it works](#how-it-works)
 - [Folder structure](#folder-structure)
 - [Training](#training)
+  - [Training schedule: only 100 epochs](#training-schedule-only-100-epochs)
 - [Results](#results)
 - [ROS 2 demo](#ros-2-demo)
 - [How to run](#how-to-run)
@@ -49,6 +58,8 @@ YOLOv10 trains with two heads:
 Our ONNX model returns 300 rows of `x1, y1, x2, y2, score, class`. The ROS 2 node only applies a score threshold. The ONNX graph has no `NonMaxSuppression` operator.
 
 ![Architecture](report/figures/fig_architecture.png)
+
+The training notebook does not import the `ultralytics` library. Its network blocks, label assigner and loss reuse or closely follow the [official YOLOv10 code](https://github.com/THU-MIG/yolov10).
 
 ## Folder structure
 
@@ -74,15 +85,37 @@ Our ONNX model returns 300 rows of `x1, y1, x2, y2, score, class`. The ROS 2 nod
 |---|---|
 | Model | YOLOv10-N, 80 COCO classes, no pretrained weights |
 | Data | 30,000 COCO 2017 images: 27,000 training, 1,500 validation, 1,500 test |
-| Epochs | 100 (the best epoch was the last one) |
+| Epochs | **100** (the paper uses 500). The best epoch was the last one |
 | Input size, batch size | 640 x 640, 64 |
-| Optimizer | SGD, learning rate 0.01 falling to 0.0001, momentum 0.937, weight decay 0.0005 |
+| Optimizer | SGD, learning rate 0.01 falling in a straight line to about 0.0002 in the last epoch, momentum 0.937, weight decay 0.0005 |
 | Augmentation | Mosaic (off for the last 10 epochs), scaling, translation, horizontal flip, HSV colour changes |
 | Hardware and time | Kaggle, 2x Tesla T4, 25.6 hours of training over 8 sessions |
 
 ![Training curves](report/figures/fig_training_curves.png)
 
-Accuracy was still rising slowly at epoch 100, so longer training would probably help.
+### Training schedule: only 100 epochs
+
+We trained for only 100 epochs because our Kaggle GPU time was limited. Kaggle also stops long sessions, so we split the run into 8 sessions. Each session continued from the last saved checkpoint.
+
+| Session | Epochs | Training hours | Validation mAP@50:95 at the end |
+|---|---|---|---|
+| 1 | 1–8 | 1.95 | 7.1% |
+| 2 | 9–28 | 5.11 | 19.0% |
+| 3 | 29–34 | 1.52 | 20.6% |
+| 4 | 35–52 | 5.17 | 22.5% |
+| 5 | 53–65 | 3.25 | 23.4% |
+| 6 | 66–82 | 4.17 | 24.2% |
+| 7 | 83–99 | 4.23 | 25.4% |
+| 8 | 100 | 0.23 | 25.5% |
+| **Total** | **100** | **25.6** | |
+
+| Phase | Epochs | What changes |
+|---|---|---|
+| Warm-up | 1–3 | The learning rate is raised step by step |
+| Main training | 4–90 | Mosaic augmentation is on |
+| Final phase | 91–100 | Mosaic is off, so the model sees normal images |
+
+Accuracy was still rising slowly at epoch 100, so longer training would probably help. At the same speed, the paper's 500 epochs would take about 128 hours (our estimate, 5 x 25.6). The numbers for every epoch are in [training_history.csv](results/training_run/yolov10n_run/weights/training_history.csv).
 
 ## Results
 
@@ -204,7 +237,7 @@ ros2 run rqt_image_view rqt_image_view /detections_image
 
 ## Limitations and what we did not verify
 
-- Accuracy is well below the paper's.
+- Accuracy is well below the paper's. We used only 100 epochs and about 23% of the images.
 - We did not repeat the paper's ablation tests. The ones in the report are the paper's own numbers.
 - TiROD and UA-DETRAC were tested on only 100 images each.
 - We did not check how the ISR images were split, or whether any of them are also in COCO.
@@ -215,10 +248,16 @@ ros2 run rqt_image_view rqt_image_view /detections_image
 
 ## License and credits
 
-Our work is under the [MIT License](LICENSE), except `ros2/paper_a_detector`, which is Apache-2.0. [NOTICE.md](NOTICE.md) lists the third-party material.
+| Part | License |
+|---|---|
+| Our own files, unless listed below | [MIT](LICENSE) |
+| Training notebook and the model exported from it | [AGPL-3.0](notebooks/LICENSE-AGPL-3.0.txt), because the notebook reuses official YOLOv10 code |
+| `ros2/paper_a_detector` | [Apache-2.0](ros2/paper_a_detector/LICENSE) |
+
+[NOTICE.md](NOTICE.md) has the details and the third-party material.
 
 - **YOLOv10** is by Ao Wang et al., Tsinghua University: [paper](https://arxiv.org/abs/2405.14458), [official code](https://github.com/THU-MIG/yolov10)
 - **Data:** [COCO](https://cocodataset.org), ISR RGB-D, TiROD and UA-DETRAC
 - **Bus picture:** the `bus.jpg` sample from [Ultralytics](https://github.com/ultralytics/ultralytics), AGPL-3.0
 
-To cite this project, see [CITATION.cff](CITATION.cff). To change something, see [CONTRIBUTING.md](CONTRIBUTING.md). The original plan is in [docs/Proposal.md](docs/Proposal.md); not everything in it was done.
+To cite this project, see [CITATION.cff](CITATION.cff). To change something, see [CONTRIBUTING.md](CONTRIBUTING.md). The original plan is in [docs/Proposal.md](docs/Proposal.md). It was written for CSE 429, and not everything in it was done.

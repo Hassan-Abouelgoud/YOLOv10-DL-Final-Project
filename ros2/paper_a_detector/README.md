@@ -1,6 +1,6 @@
 # paper_a_detector
 
-ROS 2 (Lyrical) node for CSE 429 Paper A. It subscribes to the TurtleBot3
+ROS 2 (Lyrical) node for the YOLOv10 project. It subscribes to the TurtleBot3
 camera (`/camera/image_raw`), runs a detector and publishes the annotated
 image on `/detections/image`.
 

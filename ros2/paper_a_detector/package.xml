@@ -3,7 +3,7 @@
   <name>paper_a_detector</name>
   <version>0.1.0</version>
   <description>Paper A: object detection node for a simulated TurtleBot3 camera</description>
-  <maintainer email="Hassan.120230083@ejust.edu.eg">Hassan Abouelgoud</maintainer>
+  <maintainer email="Hassan.120230083@ejust.edu.eg">YOLOv10-N Project Team</maintainer>
   <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
