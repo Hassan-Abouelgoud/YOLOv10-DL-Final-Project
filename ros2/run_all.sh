@@ -34,7 +34,7 @@ find src -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null
 rm -rf build/paper_a_detector install/paper_a_detector
 run colcon build --packages-select paper_a_detector
 if [ ! -f install/paper_a_detector/lib/paper_a_detector/detector_node ]; then
-  log "STOP: build failed. Send run_report.txt to the other chat."; exit 1
+  log "STOP: build failed. See run_report.txt."; exit 1
 fi
 log "shebang: $(head -1 install/paper_a_detector/lib/paper_a_detector/detector_node)"
 src install/setup.bash

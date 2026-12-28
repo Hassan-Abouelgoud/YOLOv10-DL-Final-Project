@@ -1,6 +1,6 @@
 """Detector interface for Paper A.
 
-Agree this interface with Person 1. Every detector has one method:
+Every detector has one method:
 
     detect(frame_bgr) -> list of (x1, y1, x2, y2, label, score)
 

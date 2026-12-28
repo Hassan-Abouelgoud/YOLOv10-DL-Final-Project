@@ -2,11 +2,17 @@
 
 **Deep Learning final project, Egypt-Japan University of Science and Technology (E-JUST)**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Paper: arXiv 2405.14458](https://img.shields.io/badge/Paper-arXiv%202405.14458-b31b1b.svg)](https://arxiv.org/abs/2405.14458) ![Framework: PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-ee4c2c.svg) ![Export: ONNX](https://img.shields.io/badge/Export-ONNX-005ced.svg) ![Robot: ROS 2](https://img.shields.io/badge/Robot-ROS%202-22314e.svg)
+
 We built YOLOv10-N in plain PyTorch, trained it from scratch on part of COCO, exported it to ONNX, and ran it on a simulated TurtleBot3 robot in ROS 2 and Gazebo.
 
 YOLOv10 finds objects **without NMS**, the usual step that removes duplicate boxes. The network's output is already the final list of objects.
 
-**Team:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)
+| Team member | University ID |
+|---|---|
+| Hassan Abouelgoud | 120230083 |
+| Ahmed Rashed | 120230263 |
+| Mairoun Meachel | 120230136 |
 
 **Read more:** [Report (PDF)](report/Report.pdf) · [Slides (PDF)](slides/YOLOv10_Presentation.pdf) · [Slides (PPTX)](slides/YOLOv10_Presentation.pptx) · [Paper](https://arxiv.org/abs/2405.14458)
 
@@ -72,7 +78,7 @@ Our ONNX model returns 300 rows of `x1, y1, x2, y2, score, class`. The ROS 2 nod
 | Input size, batch size | 640 x 640, 64 |
 | Optimizer | SGD, learning rate 0.01 falling to 0.0001, momentum 0.937, weight decay 0.0005 |
 | Augmentation | Mosaic (off for the last 10 epochs), scaling, translation, horizontal flip, HSV colour changes |
-| Hardware and time | Kaggle, 2x Tesla T4, 25.6 hours over 8 sessions |
+| Hardware and time | Kaggle, 2x Tesla T4, 25.6 hours of training over 8 sessions |
 
 ![Training curves](report/figures/fig_training_curves.png)
 
@@ -205,7 +211,7 @@ ros2 run rqt_image_view rqt_image_view /detections_image
 - We did not use TensorRT and did not run on a real Jetson, so our speed cannot be compared with the paper's 1.84 ms.
 - The ROS 2 demo uses one flat picture in one world. It shows that the pipeline works, not how accurate the model is in general.
 - The ROS 2 numbers can be read on screen in the two videos. There are no separate log files for them.
-- The `.pt` weights are not in the current files. The trained ONNX model is in [ros2/yolov10n_onnx](ros2/yolov10n_onnx/).
+- The `.pt` weights are not in the current files; a copy is inside a zip file in the older Git history. The trained ONNX model is in [ros2/yolov10n_onnx](ros2/yolov10n_onnx/).
 
 ## License and credits
 

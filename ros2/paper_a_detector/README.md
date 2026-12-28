@@ -4,7 +4,7 @@ ROS 2 (Lyrical) node for CSE 429 Paper A. It subscribes to the TurtleBot3
 camera (`/camera/image_raw`), runs a detector and publishes the annotated
 image on `/detections/image`.
 
-Detector interface (shared with Person 1):
+Detector interface:
 
     detect(frame_bgr) -> list of (x1, y1, x2, y2, label, score)
 

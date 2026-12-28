@@ -1,12 +1,12 @@
 ---
 title: "YOLOv10-N from Scratch: NMS-Free Real-Time Object Detection, Trained, Evaluated and Deployed on a ROS 2 Robot"
-subtitle: "Deep Learning — Final Project Report (Paper A)"
+subtitle: "Deep Learning — Final Project Report"
 ---
 
 **Course:** CSE 429, Egypt-Japan University of Science and Technology (E-JUST), Dr. Ahmed Gomaa\
-**Team A:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)\
+**Team:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)\
 **Paper:** A. Wang et al., *YOLOv10: Real-Time End-to-End Object Detection*, NeurIPS 2024 ([arXiv 2405.14458](https://arxiv.org/abs/2405.14458))\
-**Code and results:** this repository (`notebooks/`, `results/`, `ros2/`)
+**Code and results:** [github.com/Hassan-Abouelgoud/YOLOv10-DL-Final-Project](https://github.com/Hassan-Abouelgoud/YOLOv10-DL-Final-Project) (`notebooks/`, `results/`, `ros2/`)
 
 ## 1. Summary
 
@@ -18,9 +18,9 @@ YOLOv10 is a family of object detectors that removes the **non-maximum suppressi
 | Model size | 2.31 M parameters, about 6.8 GFLOPs, 8.9 MiB ONNX file |
 | Speed, Tesla T4, PyTorch FP16, batch 1 | 10.1 ms per image end to end (8.3 ms network only) |
 | Speed, ROS 2 node on a laptop CPU with Gazebo running | about 4 FPS |
-| Training cost | 100 epochs, 25.6 GPU-hours, 8 Kaggle sessions |
+| Training cost | 100 epochs, 25.6 hours on 2× Tesla T4, 8 Kaggle sessions |
 
-The paper reports 38.5 % AP for the same model. Our lower number is expected: we used about a quarter of the images and a fifth of the epochs (Section 5.3). Everything in this report comes from files stored in this repository; Section 8 lists what we did **not** verify.
+The paper reports 38.5 % AP for the same model. Our lower number is expected: we used about a quarter of the images and a fifth of the epochs (Section 5.3). All our own results come from files stored in this repository; Section 8 lists what we did **not** verify.
 
 ## 2. Background: what YOLOv10 changes
 
@@ -76,7 +76,7 @@ Our implementation (`notebooks/01_train_yolov10n_from_scratch.ipynb`, 26 code ce
 | Ours, deploy (one-to-one only, fused) | **2.31 M** | **6.8** |
 | Paper, Table 1 (YOLOv10-N) | 2.3 M | 6.7 |
 
-The small FLOPs difference is explained by different counting methods.
+The small FLOPs difference may come from different counting methods; we did not check this.
 
 ## 4. Training and loss
 
@@ -88,8 +88,8 @@ The small FLOPs difference is explained by different counting methods.
 | Model | YOLOv10-N, 80 classes, random initialisation (no pretrained weights) |
 | Input | letterbox to 640×640, padding value 114 |
 | Epochs, batch | 100, nominal batch 64 (gradient accumulation when the real batch is smaller) |
-| Hardware | Kaggle, 2× Tesla T4 (FP16 mixed precision), peak 8.3 GB GPU memory, about 32 images/s |
-| Time | 8 sessions, 25.6 hours in total, about 15 minutes per epoch plus 1 minute validation |
+| Hardware | Kaggle, 2× Tesla T4 (FP16 mixed precision), peak 9.3 GB GPU memory, up to about 32 images/s |
+| Time | 8 sessions, 25.6 hours of training (about 15 minutes per epoch), plus 1.8 hours of validation (about 1 minute per epoch) |
 
 The Kaggle session limit forced us to stop and resume. The notebook therefore saves each checkpoint atomically, verifies it, keeps the previous one, records a SHA-256 manifest and copies it to a Kaggle dataset; training resumed from epoch 52 in session 5 without losing state.
 
@@ -139,10 +139,10 @@ All values are on COCO-style metrics (mAP over IoU 0.50:0.95 unless stated). Pre
 | mAP@50:95 | 25.5 % | **24.7 %** |
 | mAP@50 | 37.3 % | **36.7 %** |
 | mAP@75 | 27.0 % | 26.5 % |
-| AP small / medium / large | 12.6 / 28.3 / 35.0 % | 11.5 / 27.2 / 36.3 % |
+| AP small / medium / large | 12.6 / 28.3 / 35.0 % | 11.5 / 27.2 / 36.2 % |
 | Precision / recall | 73.6 / 31.6 % | 72.6 / 32.0 % |
 
-Validation and test agree within one point, so the validation score is an honest estimate and the best-epoch choice did not over-fit the validation images. Precision is high and recall low: at confidence 0.25 the model is right when it reports an object, but misses about two thirds of the labelled objects (many are small or scored below 0.25). The average precision metric does not use that threshold.
+Validation and test mAP agree within one point (AP by object size differs by up to 1.3 points), so the validation score is a fair estimate and there is no sign that the best-epoch choice over-fitted the validation images. Precision is high and recall low: at confidence 0.25 the model is right when it reports an object, but misses about two thirds of the labelled objects (many are small or scored below 0.25). The average precision metric does not use that threshold.
 
 **Per class (test split, AP@50:95, 80 classes, median 22.7 %).** Best: giraffe 64.2, elephant 61.5, zebra 60.1, stop sign 54.3, toilet 53.1. Worst: hair drier 0.0, toothbrush 1.1, handbag 2.3, spoon 3.9, knife 4.0. Large objects with a distinctive look work best; small household items worst. This is also the pattern of the AP by size above.
 
@@ -191,7 +191,7 @@ What **we** verified on our own implementation:
 * **Gradient isolation (cell 15, test 3).** The one-to-one loss alone gives no gradient to the backbone; the one-to-many loss does. This confirms the dual-head design works as intended in our code.
 * **Head removal.** Removing the one-to-many head changes the model from 2.78 M to 2.31 M parameters, i.e. 17 % of training-time parameters cost nothing at deployment.
 * **FP32 against FP16.** On 20 ISR images the FP32 and FP16 ONNX models gave 49 and 49 detections, all 49 matched, mean IoU 0.998, mean score difference 0.0007. Half precision is safe for this model.
-* **Validation against test.** Differences below 1 point on every metric (Section 5.1).
+* **Validation against test.** mAP@50:95, mAP@50 and mAP@75 differ by less than 1 point; AP by object size differs by 1.1 to 1.3 points (Section 5.1).
 
 ### 6.2 Robustness to image damage (no fine-tuning)
 
@@ -208,7 +208,7 @@ A robot camera sees blur, noise, compression and bad light. We tested the traine
 * **Noise** is the most harmful damage on two datasets: the network was trained on clean, sharp COCO photographs and noise corrupts the fine texture it relies on (ISR loses 72 % of its mAP@50).
 * **Motion blur** removes the sharp edges that boxes depend on and is the worst case on the robot dataset, which is the case closest to our application.
 * **Low light and Gaussian blur** are comparatively mild.
-* On the ISR set, the damaged runs also change the recall most: it falls from 57.5 % to 23.7 % under motion blur and 18.4 % under noise, while precision stays near 66–77 %. The model becomes cautious instead of wrong.
+* On the ISR set, the damaged runs also change the recall most: it falls from 57.5 % to 23.7 % under motion blur and 18.4 % under noise, while precision stays near 66–77 % (confidence ≥ 0.25 and IoU ≥ 0.7 on this dataset). The model becomes cautious instead of wrong.
 * The same ISR runs fit a **3 GB memory budget** (peak GPU memory 197 MB per T4, peak RAM about 2.3 GB).
 
 Caveats: TiROD and UA-DETRAC use only 100 images each, so those numbers are indicative. The ISR split and its overlap with COCO were not verified. The UA-DETRAC labels we used have no ignore regions and only class numbers, so the "car" and "bus" classes were inferred from frequency and size. On TiROD the model reaches only 1.8 % recall at confidence 0.25 (4 of 221 objects found): COCO-trained weights do not transfer well to the small, low, cluttered view of a mobile robot.
@@ -237,7 +237,7 @@ The bus is lost when the robot is close, because the camera then sees only part 
 * **Ablations** of the paper were not re-run (Section 6.1); only the checks listed there were made on our code.
 * **Speed** is PyTorch/ONNX Runtime, not TensorRT; the paper's latency cannot be compared directly. No Jetson measurement.
 * **Other datasets:** TiROD and UA-DETRAC results use 100 images; ISR split and COCO overlap not verified. Results for other benchmarks (for example BDD100K) are not in this repository.
-* **Weights:** the `.pt` checkpoint is not stored in the repository (size). The ONNX model, training history and all reports are.
+* **Weights:** the `.pt` checkpoint is not in the current files; a copy is inside a zip file in the older Git history. The ONNX model, training history and all reports are.
 
 **Future work:** train longer and on all 118k images; fine-tune on robot-camera data with motion-blur and noise augmentation (the weak points in Section 6.2); build a TensorRT engine; train YOLOv10-S for a direct size comparison.
 
