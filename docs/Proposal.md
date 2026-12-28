@@ -1,8 +1,9 @@
 # Project Proposal: YOLOv10 on a Simulated ROS 2 Robot
 
-**Course:** CSE 429, Computer Vision and Pattern Recognition, E-JUST (Dr. Ahmed Gomaa)  
-**Team A:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)  
-**Paper A:** Wang et al., *YOLOv10: Real-Time End-to-End Object Detection*, NeurIPS 2024
+**Course:** CSE 433, Emerging Topics in Computer Science and Engineering, E-JUST  
+**Instructor:** Prof. Walid Gomaa · **Teaching assistant:** Eng. Esraa Metwally  
+**Team:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)  
+**Paper:** Wang et al., *YOLOv10: Real-Time End-to-End Object Detection*, NeurIPS 2024
 
 ## 1. Goal
 

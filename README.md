@@ -261,4 +261,4 @@ ros2 run rqt_image_view rqt_image_view /detections_image
 - **Data:** [COCO](https://cocodataset.org), ISR RGB-D, TiROD and UA-DETRAC
 - **Bus picture:** the `bus.jpg` sample from [Ultralytics](https://github.com/ultralytics/ultralytics), AGPL-3.0
 
-To cite this project, see [CITATION.cff](CITATION.cff). To change something, see [CONTRIBUTING.md](CONTRIBUTING.md). The original plan is in [docs/Proposal.md](docs/Proposal.md). It was written for CSE 429, and not everything in it was done.
+To cite this project, see [CITATION.cff](CITATION.cff). To change something, see [CONTRIBUTING.md](CONTRIBUTING.md). The original plan is in [docs/Proposal.md](docs/Proposal.md). It was first written for CSE 429 and then updated for CSE 433. Not everything in it was done.
