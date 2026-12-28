@@ -127,7 +127,8 @@ ros2 topic echo /detections --once
 ```
 
 Expected: one `bus` and a few `person` detections, as in
-`assets/gazebo_detection_demo.png`. Timings are slow when another heavy job
+`assets/gazebo_detection_demo.png` (made before our own model was trained).
+Timings are slow when another heavy job
 is running on the CPU (about 1 FPS, around 1 s per inference, was measured
 that way).
 

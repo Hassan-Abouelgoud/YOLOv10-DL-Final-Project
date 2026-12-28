@@ -17,9 +17,9 @@ YOLOv10 finds objects **without NMS**, the usual step that removes duplicate box
 | Speed on a Tesla T4 (PyTorch FP16, not TensorRT) | 10.1 ms per image, end to end |
 | Speed in ROS 2 on a laptop CPU, with Gazebo running | about 4 FPS |
 
-![YOLOv10-N detections in the Gazebo camera view](assets/gazebo_detection_demo.png)
+![Our trained model on the Gazebo camera image](assets/our_model_gazebo_frame.png)
 
-*Bus picture in Gazebo, detected through the `paper_a_detector` package.*
+*Our trained model on the robot's camera image. Frame from the [driving video](results/Video/yolov10n_ros2_turtlebot3_driving_boxes.mp4).*
 
 ## Contents
 
@@ -57,7 +57,7 @@ Our ONNX model returns 300 rows of `x1, y1, x2, y2, score, class`. The ROS 2 nod
 ├── report/        final report (Markdown and PDF) and its figures
 ├── slides/        presentation (PPTX and PDF)
 ├── docs/          original project proposal
-└── assets/        demo pictures
+└── assets/        demo pictures (two are older, see NOTICE.md)
 ```
 
 [results/README.md](results/README.md) explains each result file.
@@ -204,7 +204,7 @@ ros2 run rqt_image_view rqt_image_view /detections_image
 - We did not check how the ISR images were split, or whether any of them are also in COCO.
 - We did not use TensorRT and did not run on a real Jetson, so our speed cannot be compared with the paper's 1.84 ms.
 - The ROS 2 demo uses one flat picture in one world. It shows that the pipeline works, not how accurate the model is in general.
-- There are no raw log files for the ROS 2 numbers.
+- The ROS 2 numbers can be read on screen in the two videos. There are no separate log files for them.
 - The `.pt` weights are not in the current files. The trained ONNX model is in [ros2/yolov10n_onnx](ros2/yolov10n_onnx/).
 
 ## License and credits

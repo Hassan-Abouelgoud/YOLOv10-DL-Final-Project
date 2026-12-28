@@ -1,6 +1,6 @@
 # Results
 
-Every number in the main README comes from the files here, except the ROS 2 numbers (see the last section).
+Every number in the main README comes from the files here, except the ROS 2 numbers, which are shown on screen in the videos.
 
 ## training_run/: training and the COCO test
 
@@ -50,4 +50,4 @@ Every number in the main README comes from the files here, except the ROS 2 numb
 - [`yolov10n_ros2_turtlebot3_test.mp4`](Video/yolov10n_ros2_turtlebot3_test.mp4): default world, then the bus picture with the robot standing still
 - [`yolov10n_ros2_turtlebot3_driving_boxes.mp4`](Video/yolov10n_ros2_turtlebot3_driving_boxes.mp4): the robot drives to the picture and back
 
-The ROS 2 numbers (about 4 FPS, frame counts, scores) were written down during these tests. There is no raw log file for them in this repository.
+The ROS 2 numbers (FPS, delay, frame counts, scores) appear in the terminal in these videos. There is no separate log file.
