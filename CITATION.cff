@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it and the YOLOv10 paper."
+title: "YOLOv10-N from Scratch: NMS-Free Real-Time Object Detection, Trained, Evaluated and Deployed on a ROS 2 Robot"
+type: software
+authors:
+  - given-names: Hassan
+    family-names: Abouelgoud
+    affiliation: "Egypt-Japan University of Science and Technology (E-JUST)"
+  - given-names: Ahmed
+    family-names: Rashed
+    affiliation: "Egypt-Japan University of Science and Technology (E-JUST)"
+  - given-names: Mairoun
+    family-names: Meachel
+    affiliation: "Egypt-Japan University of Science and Technology (E-JUST)"
+repository-code: "https://github.com/Hassan-Abouelgoud/YOLOv10-DL-Final-Project"
+license: MIT
+references:
+  - type: article
+    title: "YOLOv10: Real-Time End-to-End Object Detection"
+    authors:
+      - {given-names: Ao, family-names: Wang}
+      - {given-names: Hui, family-names: Chen}
+      - {given-names: Lihao, family-names: Liu}
+      - {given-names: Kai, family-names: Chen}
+      - {given-names: Zijia, family-names: Lin}
+      - {given-names: Jungong, family-names: Han}
+      - {given-names: Guiguang, family-names: Ding}
+    journal: "arXiv preprint arXiv:2405.14458"
+    year: 2024
+    url: "https://arxiv.org/abs/2405.14458"

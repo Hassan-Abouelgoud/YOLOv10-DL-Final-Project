@@ -1,0 +1,30 @@
+# Python
+venv/
+.venv/
+yolo_env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model weights and datasets
+*.pt
+*.pth
+*.ckpt
+data/
+
+# ROS 2 / colcon output
+build/
+install/
+log/
+run_report.txt
+
+# Secrets
+.env
+kaggle.json
+
+# System files
+.DS_Store
+*:Zone.Identifier
+
+# Ultralytics sample photo, copied at run time by spawn_billboard.sh
+ros2/sim_assets/bus_billboard/bus.jpg

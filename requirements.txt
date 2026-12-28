@@ -1,0 +1,9 @@
+# For the ROS 2 detector node in ros2/yolov10n_onnx
+onnxruntime>=1.32
+numpy
+
+# Not installed from here:
+# - OpenCV, cv_bridge, rclpy, sensor_msgs and vision_msgs come with ROS 2 and the system.
+#   Do not install opencv-python with pip: version 5 breaks cv_bridge.
+# - The notebooks run on Kaggle. The evaluation notebooks install their own libraries.
+# - ros2/paper_a_detector needs ultralytics. Its README has the install steps.
