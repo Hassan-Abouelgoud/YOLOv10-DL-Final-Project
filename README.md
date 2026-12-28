@@ -1,7 +1,8 @@
 # YOLOv10-N from Scratch
 
 **Deep Learning final project · CSE 433, Emerging Topics in Computer Science and Engineering**<br>
-Egypt-Japan University of Science and Technology (E-JUST)
+Egypt-Japan University of Science and Technology (E-JUST)<br>
+Instructor: Prof. Walid Gomaa · Teaching assistant: Eng. Esraa Metwally
 
 [![License: MIT and AGPL-3.0](https://img.shields.io/badge/License-MIT%20%2B%20AGPL--3.0-blue.svg)](NOTICE.md) [![Paper: arXiv 2405.14458](https://img.shields.io/badge/Paper-arXiv%202405.14458-b31b1b.svg)](https://arxiv.org/abs/2405.14458) ![Framework: PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-ee4c2c.svg) ![Export: ONNX](https://img.shields.io/badge/Export-ONNX-005ced.svg) ![Robot: ROS 2](https://img.shields.io/badge/Robot-ROS%202-22314e.svg)
 
@@ -260,4 +261,4 @@ ros2 run rqt_image_view rqt_image_view /detections_image
 - **Data:** [COCO](https://cocodataset.org), ISR RGB-D, TiROD and UA-DETRAC
 - **Bus picture:** the `bus.jpg` sample from [Ultralytics](https://github.com/ultralytics/ultralytics), AGPL-3.0
 
-To cite this project, see [CITATION.cff](CITATION.cff). To change something, see [CONTRIBUTING.md](CONTRIBUTING.md). The original plan is in [docs/Proposal.md](docs/Proposal.md). It was written for CSE 429, and not everything in it was done.
+To cite this project, see [CITATION.cff](CITATION.cff). To change something, see [CONTRIBUTING.md](CONTRIBUTING.md). The original plan is in [docs/Proposal.md](docs/Proposal.md). It was first written for CSE 429 and then updated for CSE 433. Not everything in it was done.

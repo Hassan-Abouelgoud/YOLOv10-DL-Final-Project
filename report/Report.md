@@ -3,7 +3,8 @@ title: "YOLOv10-N from Scratch: NMS-Free Real-Time Object Detection, Trained, Ev
 subtitle: "Deep Learning — Final Project Report"
 ---
 
-**Course:** CSE 433, Emerging Topics in Computer Science and Engineering, Egypt-Japan University of Science and Technology (E-JUST), Dr. Ahmed Gomaa\
+**Course:** CSE 433, Emerging Topics in Computer Science and Engineering, Egypt-Japan University of Science and Technology (E-JUST)\
+**Instructor:** Prof. Walid Gomaa · **Teaching assistant:** Eng. Esraa Metwally\
 **Team:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)\
 **Paper:** A. Wang et al., *YOLOv10: Real-Time End-to-End Object Detection*, NeurIPS 2024 ([arXiv 2405.14458](https://arxiv.org/abs/2405.14458))\
 **Code and results:** [github.com/Hassan-Abouelgoud/YOLOv10-DL-Final-Project](https://github.com/Hassan-Abouelgoud/YOLOv10-DL-Final-Project) (`notebooks/`, `results/`, `ros2/`)
