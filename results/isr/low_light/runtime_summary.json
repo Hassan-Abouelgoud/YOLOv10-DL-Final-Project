@@ -1,0 +1,15 @@
+{
+  "condition": "low_light",
+  "images": 2500,
+  "predictions": 180386,
+  "predictions_conf025": 4207,
+  "mean_preprocess_ms": 1.9132263288001923,
+  "mean_inference_ms": 8.357140638801502,
+  "mean_postprocess_ms": 2.162634765995881,
+  "mean_total_ms": 12.433001733597575,
+  "mean_filter_ms": 1.3637205619979795,
+  "p95_latency_ms": 15.104879800117025,
+  "fps_from_mean_latency": 80.43109953871479,
+  "dual_gpu_pipeline_throughput": 86.08661769202804,
+  "wall_seconds": 29.040518341000052
+}

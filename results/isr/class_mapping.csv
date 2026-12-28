@@ -1,0 +1,11 @@
+ISR_ID,ISR_Class,COCO_Index,Objects,Included
+0,unknown,-1,378,False
+1,person,0,1581,True
+2,laptop,63,109,True
+3,tvmonitor,62,1392,True
+4,chair,56,2231,True
+5,toilet,61,235,True
+6,sink,71,126,True
+7,desk,-1,1312,False
+8,door-open,-1,350,False
+9,door-closed,-1,117,False
