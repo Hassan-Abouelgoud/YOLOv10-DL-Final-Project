@@ -1,0 +1,15 @@
+{
+  "condition": "motion_blur",
+  "images": 2500,
+  "predictions": 121594,
+  "predictions_conf025": 1755,
+  "mean_preprocess_ms": 2.19716930360064,
+  "mean_inference_ms": 8.187277731201265,
+  "mean_postprocess_ms": 1.6133075964016825,
+  "mean_total_ms": 11.997754631203588,
+  "mean_filter_ms": 25.79425846920358,
+  "p95_latency_ms": 13.826043250003293,
+  "fps_from_mean_latency": 83.34892909038282,
+  "dual_gpu_pipeline_throughput": 42.76612203536284,
+  "wall_seconds": 58.45748646400011
+}

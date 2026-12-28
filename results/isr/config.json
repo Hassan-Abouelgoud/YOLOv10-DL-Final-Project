@@ -1,0 +1,54 @@
+{
+  "dataset": "ISR_RGBD_clean",
+  "model": "YOLOv10-N",
+  "input_size": 640,
+  "target_classes": [
+    "person",
+    "chair",
+    "toilet",
+    "tv",
+    "laptop",
+    "sink"
+  ],
+  "gpu_ids": [
+    0,
+    1
+  ],
+  "seed": 42,
+  "model_sha256": "18cea2b5abf17a5af68651abcae07c291effa21b40010b1e12ace98c60ea9b0e",
+  "class_mapping": {
+    "1": 0,
+    "2": 63,
+    "3": 62,
+    "4": 56,
+    "5": 61,
+    "6": 71
+  },
+  "target_objects": 5674,
+  "filters": {
+    "original": {},
+    "low_light": {
+      "brightness": 0.3
+    },
+    "motion_blur": {
+      "kernel_size": 15
+    },
+    "gaussian_noise": {
+      "mean": 0,
+      "sigma": 25
+    },
+    "jpeg_compression": {
+      "quality": 20
+    },
+    "gaussian_blur": {
+      "kernel_size": 9,
+      "sigma": 2
+    }
+  },
+  "batch_size": 1,
+  "precision": "FP16 mixed precision",
+  "confidence_threshold": 0.25,
+  "ap_min_confidence": 0.001,
+  "matching_iou": 0.7,
+  "nms": false
+}

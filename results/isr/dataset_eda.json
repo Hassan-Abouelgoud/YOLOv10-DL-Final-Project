@@ -1,0 +1,22 @@
+{
+  "images": 2500,
+  "label_files": 2500,
+  "matched_pairs": 2500,
+  "missing_labels": 0,
+  "missing_images": 0,
+  "empty_labels": 290,
+  "invalid_annotations": 0,
+  "total_valid_objects": 7831,
+  "class_counts": {
+    "3": 1392,
+    "4": 2231,
+    "7": 1312,
+    "1": 1581,
+    "0": 378,
+    "2": 109,
+    "8": 350,
+    "9": 117,
+    "5": 235,
+    "6": 126
+  }
+}

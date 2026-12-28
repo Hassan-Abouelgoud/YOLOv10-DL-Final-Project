@@ -1,0 +1,15 @@
+{
+  "condition": "gaussian_blur",
+  "images": 2500,
+  "predictions": 204329,
+  "predictions_conf025": 4275,
+  "mean_preprocess_ms": 2.217447184799312,
+  "mean_inference_ms": 8.263720108000506,
+  "mean_postprocess_ms": 2.4456103431991325,
+  "mean_total_ms": 12.92677763599895,
+  "mean_filter_ms": 1.6840407692000554,
+  "p95_latency_ms": 16.09257329994305,
+  "fps_from_mean_latency": 77.35879955226926,
+  "dual_gpu_pipeline_throughput": 82.59270342078037,
+  "wall_seconds": 30.269017678999944
+}
